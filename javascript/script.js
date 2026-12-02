@@ -208,7 +208,6 @@ document.addEventListener('DOMContentLoaded', function() {
         optionsLabel.textContent = t.optionsLabel;
         langToggle.textContent = t.langBtn;
         
-        // Clear and rebuild options
         chatOptionsContainer.innerHTML = '';
         Object.keys(t.responses).forEach(question => {
             const btn = document.createElement('button');
@@ -221,10 +220,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function handleOptionClick(question) {
         addMessage(question, true);
-        askGemini(question);
+        askAI(question);
     }
 
-    async function askGemini(userQuestion) {
+    async function askAI(userQuestion) {
         const loadingId = "loading_" + Date.now();
         const loadingDiv = document.createElement('div');
         loadingDiv.id = loadingId;
@@ -239,31 +238,28 @@ document.addEventListener('DOMContentLoaded', function() {
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
         try {
-            // Chave inserida diretamente para teste imediato
-            const KEY = "AQ.Ab8RN6LZFHCxICQQpVutceWWCbEd3YCMDXNuabSeyfcrEs_sDg";
-            
-            const systemPrompt = currentLang === 'pt'
-                ? `Você é a assistente virtual oficial do portfólio da Raquelry Silva. Responda de forma simpática e objetiva sobre ela (Engenharia de Software, 4º período, foco em mobile/Android com Ionic e sistemas gerenciais).`
-                : `You are Raquelry Silva's official virtual assistant. Answer in a friendly and objective way about her (Software Engineering student, 4th semester, focused on mobile/Android with Ionic and management systems).`;
-
-            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${KEY}`, {
+            // A chave da IA fica apenas no servidor (/api/chat). O navegador nunca a vê.
+            const response = await fetch('/api/chat', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: `${systemPrompt}\n\nPergunta: ${userQuestion}` }] }]
-                })
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: userQuestion, lang: currentLang })
             });
 
-            if (!response.ok) throw new Error('Erro na API');
-
             const data = await response.json();
-            const aiReply = data.candidates[0].content.parts[0].text;
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Erro na API');
+            }
+
+            const aiReply = data.reply;
 
             loadingDiv.remove();
             addMessage(aiReply, false);
 
         } catch (error) {
-            console.error(error);
+            console.error('Erro na chamada da API:', error);
             loadingDiv.remove();
             const fallbackResponse = translations[currentLang].responses[userQuestion] || 
                 (currentLang === 'pt' ? "Estou com dificuldade de conexão agora, mas pode tentar as perguntas abaixo!" : "I'm having connection issues, but try the FAQs below!");
@@ -320,7 +316,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const question = chatInput.value.trim();
                 if (question) {
                     addMessage(question, true);
-                    askGemini(question);
+                    askAI(question);
                     chatInput.value = '';
                 }
             });
