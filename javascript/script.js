@@ -185,13 +185,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 'Quem é a Raquelry?',
                 'Quais são os projetos?',
                 'Quais tecnologias ela usa?',
-                'Ela faz apps Android?',
+                'Ela estuda apps Android?',
                 'Como entrar em contato?'
             ],
             library: [
                 {
                     keywords: ['oi', 'ola', 'oie', 'opa', 'e ai', 'eai', 'tudo bem', 'tudo bom', 'como vai', 'beleza', 'fala', 'falae', 'salve', 'bom dia', 'boa tarde', 'boa noite', 'hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
-                    answer: 'Oi, tudo bem? 🌸 Que bom falar com você! Eu sou a assistente da Raquelry Fonseca — pode me ver como sua guia por aqui. Deixa eu te contar um pouco sobre ela:<br><br>👩💻 <b>Quem é:</b> estudante de Engenharia de Software (4º período), apaixonada por tecnologia desde criança, com foco em desenvolvimento web, UI/UX e aplicativos.<br>🎯 <b>Objetivo:</b> criar sistemas gerenciais que ajudem empresas e comércios locais a crescer.<br>🛠️ <b>Tecnologias:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase e Ionic (apps para web e Android).<br>🎨 <b>Design:</b> UI/UX, com protótipos feitos no Figma.<br><br>📦 <b>Projetos:</b><br>• Lifestyle Fit — site de academia<br>• Florescer — organizador de estudos<br>• Empréstimo Jardim Colorado — gestão para o SESI<br>• Virtuosa Laços — e-commerce de laços<br>• Crow Bird — jogo arcade<br>• Ateliê Lumiar — gestão com a assistente Luma<br>• Oficina de Costura — aplicação web<br><br>📬 <b>Contato:</b> WhatsApp (formulário aqui do site), LinkedIn (linkedin.com/in/raquelryfonseca) e GitHub (github.com/Rquelry).<br><br>Quer que eu detalhe algo? É só perguntar, por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela faz apps Android?" ou "como entro em contato?". 😊'
+                    answer: 'Oi, tudo bem? 🌸 Que bom falar com você! Eu sou a assistente da Raquelry Fonseca — pode me ver como sua guia por aqui. Deixa eu te contar um pouco sobre ela:<br><br>👩💻 <b>Quem é:</b> estudante de Engenharia de Software (4º período), apaixonada por tecnologia desde criança, com foco em desenvolvimento web, UI/UX e aplicativos.<br>🎯 <b>Objetivo:</b> criar sistemas gerenciais que ajudem empresas e comércios locais a crescer.<br>🛠️ <b>Tecnologias:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase e Ionic (que ela está estudando, para apps web e Android).<br>🎨 <b>Design:</b> UI/UX, com protótipos feitos no Figma.<br><br>📦 <b>Projetos:</b><br>• Lifestyle Fit — site de academia<br>• Florescer — organizador de estudos<br>• Empréstimo Jardim Colorado — gestão para o SESI<br>• Virtuosa Laços — e-commerce de laços<br>• Crow Bird — jogo arcade<br>• Ateliê Lumiar — gestão com a assistente Luma<br>• Oficina de Costura — aplicação web<br><br>📬 <b>Contato:</b> WhatsApp (formulário aqui do site), LinkedIn (linkedin.com/in/raquelryfonseca) e GitHub (github.com/Rquelry).<br><br>Quer que eu detalhe algo? É só perguntar, por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela está estudando apps Android?" ou "como entro em contato?". 😊'
                 },
                 {
                     keywords: ['quem e a raquelry', 'quem e ela', 'quem e', 'sobre a raquelry', 'sobre ela', 'perfil', 'se apresente', 'apresente', 'fale sobre ela'],
@@ -203,11 +203,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 {
                     keywords: ['habilidades', 'skills', 'tecnologias', 'ferramentas', 'stack', 'linguagens', 'o que ela sabe', 'conhecimentos'],
-                    answer: 'A Raquelry trabalha com: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase (banco de dados), Ionic (apps mobile) e design/UI-UX. Ferramentas: VS Code, Figma, Git/GitHub e Vercel. 🛠️'
+                    answer: 'A Raquelry trabalha com: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase (banco de dados) e design/UI-UX — e está estudando Ionic para apps mobile. Ferramentas: VS Code, Figma, Git/GitHub e Vercel. 🛠️'
                 },
                 {
                     keywords: ['ionic', 'android', 'aplicativo', 'aplicativos', 'app', 'apps', 'mobile', 'celular'],
-                    answer: 'Sim! A Raquelry aprendeu a usar o Ionic e cria aplicativos que se adaptam para web e para Android com um único código. Ou seja: ela desenvolve o app uma vez e ele roda tanto no navegador quanto no celular Android. 📱'
+                    answer: 'Ela ainda está estudando isso! 🌱 A Raquelry está aprendendo a usar o Ionic para criar aplicativos Android e mobile que também se adaptam para web com um único código — a ideia é desenvolver o app uma vez e ele rodar tanto no navegador quanto no celular Android. Por enquanto é um aprendizado em andamento, ainda sem apps publicados. 📱'
                 },
                 {
                     keywords: ['projetos', 'portfolio', 'trabalhos', 'sites', 'o que ela criou', 'desenvolveu', 'quais sites'],
@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 {
                     keywords: ['como ela cria', 'como ela faz', 'como desenvolve', 'processo', 'como ela constroi', 'como cria os sites', 'como faz os sites'],
-                    answer: 'O processo dela: primeiro o design no Figma (UI/UX), depois o desenvolvimento com HTML, CSS e JavaScript, usando React e Tailwind CSS na interface. Ela versiona tudo com Git/GitHub e publica na Vercel. Para apps, usa Ionic (web + Android) e Supabase/SQL para o banco de dados. 💻'
+                    answer: 'O processo dela: primeiro o design no Figma (UI/UX), depois o desenvolvimento com HTML, CSS e JavaScript, usando React e Tailwind CSS na interface. Ela versiona tudo com Git/GitHub e publica na Vercel. Para apps, está aprendendo Ionic (web + Android) e usa Supabase/SQL para o banco de dados. 💻'
                 },
                 {
                     keywords: ['como acessar', 'como ver', 'acessar os sites', 'abrir os sites', 'link', 'links', 'ver os projetos'],
@@ -294,13 +294,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 'Who is Raquelry?',
                 'What are the projects?',
                 'What technologies does she use?',
-                'Does she build Android apps?',
+                'Is she studying Android apps?',
                 'How can I get in touch?'
             ],
             library: [
                 {
                     keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'how are you', 'how s it going', 'whats up', 'what s up'],
-                    answer: "Hi, how are you? 🌸 So nice to talk to you! I'm Raquelry Fonseca's assistant — think of me as your guide here. Let me tell you a bit about her:<br><br>👩💻 <b>Who she is:</b> a Software Engineering student (4th semester), passionate about technology since childhood, focused on web development, UI/UX and apps.<br>🎯 <b>Goal:</b> to build management systems that help companies and local businesses grow.<br>🛠️ <b>Technologies:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase and Ionic (web + Android apps).<br>🎨 <b>Design:</b> UI/UX, with prototypes made in Figma.<br><br>📦 <b>Projects:</b><br>• Lifestyle Fit — gym website<br>• Florescer — study organizer<br>• Empréstimo Jardim Colorado — management for SESI<br>• Virtuosa Laços — bow e-commerce<br>• Crow Bird — arcade game<br>• Ateliê Lumiar — management with the Luma assistant<br>• Oficina de Costura — web app<br><br>📬 <b>Contact:</b> WhatsApp (form on this site), LinkedIn (linkedin.com/in/raquelryfonseca) and GitHub (github.com/Rquelry).<br><br>Want more details? Just ask, for example: who is Raquelry?, what are her projects?, what technologies does she use?, does she build Android apps?, or how can I get in touch? 😊"
+                    answer: "Hi, how are you? 🌸 So nice to talk to you! I'm Raquelry Fonseca's assistant — think of me as your guide here. Let me tell you a bit about her:<br><br>👩💻 <b>Who she is:</b> a Software Engineering student (4th semester), passionate about technology since childhood, focused on web development, UI/UX and apps.<br>🎯 <b>Goal:</b> to build management systems that help companies and local businesses grow.<br>🛠️ <b>Technologies:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase and Ionic (which she's currently studying, for web + Android apps).<br>🎨 <b>Design:</b> UI/UX, with prototypes made in Figma.<br><br>📦 <b>Projects:</b><br>• Lifestyle Fit — gym website<br>• Florescer — study organizer<br>• Empréstimo Jardim Colorado — management for SESI<br>• Virtuosa Laços — bow e-commerce<br>• Crow Bird — arcade game<br>• Ateliê Lumiar — management with the Luma assistant<br>• Oficina de Costura — web app<br><br>📬 <b>Contact:</b> WhatsApp (form on this site), LinkedIn (linkedin.com/in/raquelryfonseca) and GitHub (github.com/Rquelry).<br><br>Want more details? Just ask, for example: who is Raquelry?, what are her projects?, what technologies does she use?, is she studying Android apps?, or how can I get in touch? 😊"
                 },
                 {
                     keywords: ['who is raquelry', 'who is she', 'about raquelry', 'about her', 'profile', 'introduce'],
@@ -312,11 +312,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 {
                     keywords: ['skills', 'technologies', 'tools', 'stack', 'languages'],
-                    answer: "Raquelry works with: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase (database), Ionic (mobile apps) and UI/UX design. Tools: VS Code, Figma, Git/GitHub and Vercel. 🛠️"
+                    answer: "Raquelry works with: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase (database) and UI/UX design — and she's studying Ionic for mobile apps. Tools: VS Code, Figma, Git/GitHub and Vercel. 🛠️"
                 },
                 {
                     keywords: ['ionic', 'android', 'app', 'apps', 'mobile', 'phone'],
-                    answer: "Yes! Raquelry learned to use Ionic and builds apps that adapt to both web and Android from a single codebase. She develops the app once and it runs in the browser and on Android phones. 📱"
+                    answer: "She's still studying that! 🌱 Raquelry is learning to use Ionic to build Android and mobile apps that also adapt to the web from a single codebase — the idea is to develop the app once and have it run in the browser and on Android phones. For now it's a work in progress, with no published apps yet. 📱"
                 },
                 {
                     keywords: ['projects', 'portfolio', 'work', 'sites', 'what did she build'],
@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 {
                     keywords: ['how does she build', 'how does she make', 'process', 'how does she create'],
-                    answer: "Her process: design first in Figma (UI/UX), then development with HTML, CSS and JavaScript, using React and Tailwind CSS for the interface. She versions everything with Git/GitHub and deploys on Vercel. For apps, she uses Ionic (web + Android) and Supabase/SQL for the database. 💻"
+                    answer: "Her process: design first in Figma (UI/UX), then development with HTML, CSS and JavaScript, using React and Tailwind CSS for the interface. She versions everything with Git/GitHub and deploys on Vercel. For apps, she's learning Ionic (web + Android) and uses Supabase/SQL for the database. 💻"
                 },
                 {
                     keywords: ['how to access', 'how to see', 'view the projects', 'link', 'links'],
