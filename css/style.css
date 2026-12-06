@@ -128,12 +128,10 @@
     line-height: 1;
 }
 
-.music-sticker-bow {
+.music-sticker-flower-top-left {
     top: 1.15rem;
     left: 0.55rem;
-    transform: rotate(-12deg);
-    filter: saturate(0.55) brightness(1.15) opacity(0.82) drop-shadow(0 3px 4px rgba(190, 24, 93, 0.16));
-    font-size: 1.5rem;
+    width: 1.4rem;
 }
 
 .music-flower-mark {
@@ -368,7 +366,7 @@
     box-shadow: 0 1px 4px rgba(190, 24, 93, 0.25);
 }
 
-.music-bow-divider {
+.music-flower-divider {
     display: flex;
     align-items: center;
     gap: 0.45rem;
@@ -377,16 +375,15 @@
     font-size: 1rem;
 }
 
-.music-bow-divider span {
+.music-flower-divider > span {
     height: 1px;
     flex: 1;
     background: linear-gradient(90deg, transparent, #f9a8d4, transparent);
 }
 
-.music-bow-divider b {
-    font-weight: 400;
-    line-height: 1;
-    filter: saturate(0.55) brightness(1.15) opacity(0.82);
+.music-flower-divider .music-divider-flower {
+    width: 1rem;
+    flex: 0 0 auto;
 }
 
 .music-status {
