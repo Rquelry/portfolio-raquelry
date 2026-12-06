@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function() {
             welcome: 'Oii! Tudo bem? 😊 Em que posso ajudar?',
             optionsLabel: 'Sugestões:',
             langBtn: 'EN',
-            fallback: 'Essa informação não está na minha biblioteca ainda. 🌸 Posso conversar sobre a trajetória da Raquelry, os projetos e suas funções, tecnologias que ela usa, o que ainda está estudando, UI/UX, hospedagem, o chatbot e como entrar em contato. Você pode perguntar, por exemplo: “para que serve o Florescer?”, “como funciona o sistema do SESI?” ou “ela já domina apps Android?”.',
+            fallback: 'Essa informação não está na minha biblioteca ainda. 🌸 Posso conversar sobre a trajetória da Raquelry, os projetos e suas funções, tecnologias que ela usa, o que ainda está estudando, UI/UX, hospedagem, o chatbot e como entrar em contato. Você pode perguntar, por exemplo: “para que serve o Florescer?”, “o que é o Crow Bird 🐦‍⬛?” ou “ela já domina apps Android?”.',
             quickOptions: [
                 'Quem é a Raquelry?',
                 'Quais são os projetos?',
@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function() {
             welcome: 'Hi! How are you? 😊 What can I help you with?',
             optionsLabel: 'Suggestions:',
             langBtn: 'PT',
-            fallback: "That information isn't in my library yet. 🌸 I can talk about Raquelry's journey, project features, technologies she uses, what she is still learning, UI/UX, hosting, this chatbot and how to contact her. Try asking: “what is Florescer for?”, “how does the SESI system work?” or “has she mastered Android apps?”",
+            fallback: "That information isn't in my library yet. 🌸 I can talk about Raquelry's journey, project features, technologies she uses, what she is still learning, UI/UX, hosting, this chatbot and how to contact her. Try asking: “what is Florescer for?”, “what is Crow Bird? 🐦‍⬛” or “has she mastered Android apps?”",
             quickOptions: [
                 'Who is Raquelry?',
                 'What are the projects?',
