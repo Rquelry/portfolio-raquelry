@@ -165,10 +165,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 cover: 'assets/music/covers/a-town-with-an-ocean-view.png'
             },
             {
-                title: 'Primeiros Erros [letra]',
-                artist: 'Capital Inicial',
-                src: 'assets/music/primeiros-erros.mp3',
-                cover: 'assets/music/covers/primeiros-erros.jpg'
+                title: 'Garota de Ipanema',
+                artist: 'Tom Jobim',
+                src: 'musica garota ipanema.mp3',
+                cover: 'assets/garota ipanema.jpeg'
             },
             {
                 title: 'Sua terceira música',

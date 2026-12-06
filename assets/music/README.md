@@ -1,15 +1,15 @@
 # Arquivos do cantinho musical
 
-Coloque as três faixas MP3 nesta pasta com estes nomes:
+As faixas do player estão configuradas assim:
 
-- `a-town-with-an-ocean-view.mp3`
-- `primeiros-erros.mp3`
-- `musica-3.mp3`
+- Faixa 1: `assets/music/a-town-with-an-ocean-view.mp3`
+- Faixa 2: `musica garota ipanema.mp3`
+- Faixa 3: `assets/music/musica-3.mp3`
 
-As capas são opcionais e são carregadas automaticamente se estiverem em `covers/` com estes nomes:
+Capas:
 
-- `a-town-with-an-ocean-view.png`
-- `primeiros-erros.jpg`
-- `musica-3.jpg`
+- Faixa 1: `assets/music/covers/a-town-with-an-ocean-view.png`
+- Faixa 2: `assets/garota ipanema.jpeg`
+- Faixa 3: `assets/music/covers/musica-3.jpg`
 
-O player troca a faixa e a capa conforme a seleção. A faixa 1 já usa o áudio e a imagem fornecidos; a faixa 2 é Primeiros Erros e a faixa 3 fica para preencher depois. Atualize `title` e `artist` em `javascript/script.js` quando definir a terceira música.
+O player troca a faixa e a capa conforme a seleção. A faixa 3 ainda está reservada; atualize `title`, `artist`, `src` e `cover` em `javascript/script.js` quando defini-la.
