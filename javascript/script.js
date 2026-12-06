@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function() {
         pt: {
             title: 'Assistente da Raquelry',
             status: 'Online agora',
-            welcome: 'Olá. Sou a assistente da Raquelry. Pode perguntar o que quiser sobre ela, os projetos, as tecnologias ou o contato dela. 🌸',
+            welcome: 'Oii! Tudo bem? 😊 Em que posso ajudar?',
             optionsLabel: 'Sugestões:',
             langBtn: 'EN',
             fallback: 'Essa informação não está na minha biblioteca ainda. 🌸 Posso conversar sobre a trajetória da Raquelry, os projetos e suas funções, tecnologias que ela usa, o que ainda está estudando, UI/UX, hospedagem, o chatbot e como entrar em contato. Você pode perguntar, por exemplo: “para que serve o Florescer?”, “como funciona o sistema do SESI?” ou “ela já domina apps Android?”.',
@@ -192,8 +192,9 @@ document.addEventListener('DOMContentLoaded', function() {
             ],
             library: [
                 {
+                    intent: 'greeting',
                     keywords: ['oi', 'ola', 'oie', 'opa', 'e ai', 'eai', 'tudo bem', 'tudo bom', 'como vai', 'beleza', 'fala', 'falae', 'salve', 'bom dia', 'boa tarde', 'boa noite', 'hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
-                    answer: 'Oi! 🌸 Sou a assistente da Raquelry Fonseca. Posso responder sobre a trajetória dela, projetos, tecnologias, estudos de apps mobile/Android ou contato. Vamos falar de um assunto por vez: o que você quer saber primeiro? 😊'
+                    answer: 'Oii! Tudo bem? 😊 Em que posso ajudar?'
                 },
                 {
                     keywords: ['quem e a raquelry', 'quem e ela', 'quem e', 'sobre a raquelry', 'sobre ela', 'perfil', 'se apresente', 'apresente', 'fale sobre ela'],
@@ -373,7 +374,7 @@ document.addEventListener('DOMContentLoaded', function() {
         en: {
             title: "Raquelry's Assistant",
             status: 'Online now',
-            welcome: "Hi! I'm Raquelry's assistant. Ask me anything about her, her projects, technologies or how to get in touch. 🌸",
+            welcome: 'Hi! How are you? 😊 What can I help you with?',
             optionsLabel: 'Suggestions:',
             langBtn: 'PT',
             fallback: "That information isn't in my library yet. 🌸 I can talk about Raquelry's journey, project features, technologies she uses, what she is still learning, UI/UX, hosting, this chatbot and how to contact her. Try asking: “what is Florescer for?”, “how does the SESI system work?” or “has she mastered Android apps?”",
@@ -387,8 +388,9 @@ document.addEventListener('DOMContentLoaded', function() {
             ],
             library: [
                 {
+                    intent: 'greeting',
                     keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'how are you', 'how s it going', 'whats up', 'what s up'],
-                    answer: "Hi! 🌸 I'm Raquelry Fonseca's assistant. I can answer questions about her journey, projects, technologies, mobile/Android app studies or contact details. Let's take one topic at a time: what would you like to know first? 😊"
+                    answer: 'Hi! How are you? 😊 What can I help you with?'
                 },
                 {
                     keywords: ['who is raquelry', 'who is she', 'about raquelry', 'about her', 'profile', 'introduce'],
@@ -582,11 +584,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Procura na biblioteca a informação que melhor combina com a pergunta
     function findBestEntry(question, library) {
-        const q = ' ' + normalizeText(question) + ' ';
+        const normalizedQuestion = normalizeText(question);
+        const q = ' ' + normalizedQuestion + ' ';
         let best = null;
         let bestScore = 0;
 
         library.forEach((entry) => {
+            if (entry.intent === 'greeting') {
+                const isStandaloneGreeting = entry.keywords.some((keyword) => {
+                    const greeting = normalizeText(keyword);
+                    const allowedFollowUps = currentLang === 'pt'
+                        ? ['tudo bem', 'tudo bom', 'como vai']
+                        : ['how are you', 'how s it going'];
+                    return normalizedQuestion === greeting || allowedFollowUps.some((suffix) =>
+                        normalizedQuestion === `${greeting} ${suffix}`
+                    );
+                });
+                if (!isStandaloneGreeting) return;
+            }
+
             if (entry.intent === 'follow-up') {
                 const hasSpecificTopic = library.some((otherEntry) =>
                     otherEntry !== entry && otherEntry.keywords.some((keyword) => {
