@@ -154,6 +154,191 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    const musicAudio = document.getElementById('music-audio');
+    const musicCover = document.getElementById('music-cover');
+    if (musicAudio && musicCover) {
+        const musicTracks = [
+            {
+                title: 'A Town With An Ocean View',
+                artist: "Kiki's Delivery Service OST",
+                src: 'assets/music/a-town-with-an-ocean-view.mp3',
+                cover: 'assets/music/covers/a-town-with-an-ocean-view.png'
+            },
+            {
+                title: 'Primeiros Erros [letra]',
+                artist: 'Capital Inicial',
+                src: 'assets/music/primeiros-erros.mp3',
+                cover: 'assets/music/covers/primeiros-erros.jpg'
+            },
+            {
+                title: 'Sua terceira música',
+                artist: 'Adicione depois',
+                src: 'assets/music/musica-3.mp3',
+                cover: 'assets/music/covers/musica-3.jpg'
+            }
+        ];
+        const trackButtons = Array.from(document.querySelectorAll('[data-music-track]'));
+        const currentTitle = document.getElementById('music-current-title');
+        const currentArtist = document.getElementById('music-current-artist');
+        const coverTitle = document.getElementById('music-cover-title');
+        const coverArtist = document.getElementById('music-cover-artist');
+        const playButton = document.getElementById('music-play');
+        const playIcon = document.getElementById('music-play-icon');
+        const progress = document.getElementById('music-progress');
+        const currentTime = document.getElementById('music-current-time');
+        const duration = document.getElementById('music-duration');
+        const status = document.getElementById('music-status');
+        const shuffleButton = document.getElementById('music-shuffle');
+        const repeatButton = document.getElementById('music-repeat');
+        let selectedTrackIndex = 0;
+        let shuffleEnabled = false;
+        let repeatEnabled = false;
+
+        function formatMusicTime(seconds) {
+            if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${remainingSeconds}`;
+        }
+
+        function setMusicPlaying(isPlaying) {
+            const iconName = isPlaying ? 'pause' : 'play';
+            playIcon.innerHTML = `<i data-feather="${iconName}" aria-hidden="true"></i>`;
+            if (window.feather) window.feather.replace();
+            playButton.setAttribute('aria-label', isPlaying ? 'Pausar música' : 'Tocar música');
+        }
+
+        function updateMusicProgress() {
+            const hasDuration = Number.isFinite(musicAudio.duration) && musicAudio.duration > 0;
+            if (hasDuration) {
+                progress.value = String((musicAudio.currentTime / musicAudio.duration) * 100);
+                duration.textContent = formatMusicTime(musicAudio.duration);
+            } else {
+                progress.value = '0';
+                duration.textContent = '0:00';
+            }
+            currentTime.textContent = formatMusicTime(musicAudio.currentTime);
+        }
+
+        function renderSelectedTrack() {
+            const track = musicTracks[selectedTrackIndex];
+            musicCover.dataset.trackIndex = String(selectedTrackIndex);
+            musicCover.style.backgroundImage =
+                `linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(131, 24, 67, 0.4)), url("${track.cover}")`;
+            musicCover.setAttribute('aria-label', `Capa de ${track.title}`);
+            coverTitle.textContent = track.title.replace(' [letra]', '');
+            coverArtist.textContent = track.artist;
+            currentTitle.textContent = track.title;
+            currentArtist.textContent = track.artist;
+            trackButtons.forEach((button, index) => {
+                const isSelected = index === selectedTrackIndex;
+                button.classList.toggle('is-active', isSelected);
+                if (isSelected) {
+                    button.setAttribute('aria-current', 'true');
+                } else {
+                    button.removeAttribute('aria-current');
+                }
+            });
+            updateMusicProgress();
+            setMusicPlaying(false);
+        }
+
+        function selectMusicTrack(index, playAfterSelection) {
+            selectedTrackIndex = (index + musicTracks.length) % musicTracks.length;
+            musicAudio.pause();
+            musicAudio.removeAttribute('src');
+            delete musicAudio.dataset.source;
+            musicAudio.load();
+            renderSelectedTrack();
+            status.textContent = playAfterSelection
+                ? 'Preparando a faixa selecionada...'
+                : 'As músicas serão adicionadas em breve.';
+            if (playAfterSelection) playSelectedMusic();
+        }
+
+        function playSelectedMusic() {
+            const track = musicTracks[selectedTrackIndex];
+            if (musicAudio.dataset.source !== track.src) {
+                musicAudio.src = track.src;
+                musicAudio.dataset.source = track.src;
+                musicAudio.load();
+            }
+            musicAudio.loop = repeatEnabled;
+            musicAudio.play().then(() => {
+                status.textContent = `Tocando: ${track.title}`;
+                setMusicPlaying(true);
+            }).catch(() => {
+                status.textContent = 'Essa faixa ainda será adicionada ao cantinho musical.';
+                setMusicPlaying(false);
+            });
+        }
+
+        function getNextMusicIndex() {
+            return shuffleEnabled
+                ? (selectedTrackIndex + 1 + Math.floor(Math.random() * (musicTracks.length - 1))) % musicTracks.length
+                : selectedTrackIndex + 1;
+        }
+
+        trackButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                selectMusicTrack(Number(button.dataset.musicTrack), true);
+            });
+        });
+
+        playButton.addEventListener('click', () => {
+            if (musicAudio.paused) {
+                playSelectedMusic();
+            } else {
+                musicAudio.pause();
+                setMusicPlaying(false);
+            }
+        });
+
+        document.getElementById('music-previous').addEventListener('click', () => {
+            if (musicAudio.currentTime > 3) {
+                musicAudio.currentTime = 0;
+                return;
+            }
+            selectMusicTrack(selectedTrackIndex - 1, true);
+        });
+
+        document.getElementById('music-next').addEventListener('click', () => {
+            selectMusicTrack(getNextMusicIndex(), true);
+        });
+
+        shuffleButton.addEventListener('click', () => {
+            shuffleEnabled = !shuffleEnabled;
+            shuffleButton.setAttribute('aria-pressed', String(shuffleEnabled));
+            shuffleButton.classList.toggle('is-enabled', shuffleEnabled);
+            status.textContent = shuffleEnabled ? 'Modo aleatório ativado.' : 'Modo aleatório desativado.';
+        });
+
+        repeatButton.addEventListener('click', () => {
+            repeatEnabled = !repeatEnabled;
+            musicAudio.loop = repeatEnabled;
+            repeatButton.setAttribute('aria-pressed', String(repeatEnabled));
+            repeatButton.classList.toggle('is-enabled', repeatEnabled);
+            status.textContent = repeatEnabled ? 'Repetição ativada.' : 'Repetição desativada.';
+        });
+
+        progress.addEventListener('input', () => {
+            if (Number.isFinite(musicAudio.duration) && musicAudio.duration > 0) {
+                musicAudio.currentTime = (Number(progress.value) / 100) * musicAudio.duration;
+            }
+        });
+
+        musicAudio.addEventListener('timeupdate', updateMusicProgress);
+        musicAudio.addEventListener('loadedmetadata', updateMusicProgress);
+        musicAudio.addEventListener('ended', () => {
+            if (!repeatEnabled) selectMusicTrack(getNextMusicIndex(), true);
+        });
+        musicAudio.addEventListener('error', () => {
+            status.textContent = 'Essa faixa ainda será adicionada ao cantinho musical.';
+            setMusicPlaying(false);
+        });
+        renderSelectedTrack();
+    }
+
     // Chatbot Logic
     const chatBubble = document.getElementById('chat-bubble');
     const chatWindow = document.getElementById('chat-window');
