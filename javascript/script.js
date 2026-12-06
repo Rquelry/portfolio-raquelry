@@ -54,7 +54,7 @@ class CustomFooter extends HTMLElement {
                     <div class="text-center md:text-left">
                         <div class="text-2xl font-bold mb-2 flex items-center justify-center md:justify-start gap-2">
                             <span class="text-3xl">🌸</span>
-                            <span>Raquelry Silva</span>
+                            <span>Raquelry Fonseca</span>
                         </div>
                         <p class="text-primary-200">Estudante de Engenharia de Software</p>
                     </div>
@@ -71,7 +71,7 @@ class CustomFooter extends HTMLElement {
                     </div>
                 </div>
                 <div class="border-t border-primary-600 mt-8 pt-8 text-center text-primary-200 text-sm">
-                    <p>&copy; ${new Date().getFullYear()} Raquelry Silva. Feito com 💖 e muito café.</p>
+                    <p>&copy; ${new Date().getFullYear()} Raquelry Fonseca. Feito com 💖 e muito café.</p>
                 </div>
             </div>
         </footer>
@@ -191,11 +191,11 @@ document.addEventListener('DOMContentLoaded', function() {
             library: [
                 {
                     keywords: ['oi', 'ola', 'oie', 'opa', 'e ai', 'eai', 'tudo bem', 'tudo bom', 'como vai', 'beleza', 'fala', 'falae', 'salve', 'bom dia', 'boa tarde', 'boa noite', 'hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
-                    answer: 'Oi, tudo bem? 🌸 Que bom falar com você! Eu sou a assistente da Raquelry Silva — pode me ver como sua guia por aqui. Deixa eu te contar um pouco sobre ela:<br><br>👩💻 <b>Quem é:</b> estudante de Engenharia de Software (4º período), apaixonada por tecnologia desde criança, com foco em desenvolvimento web, UI/UX e aplicativos.<br>🎯 <b>Objetivo:</b> criar sistemas gerenciais que ajudem empresas e comércios locais a crescer.<br>🛠️ <b>Tecnologias:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase e Ionic (apps para web e Android).<br>🎨 <b>Design:</b> UI/UX, com protótipos feitos no Figma.<br><br>📦 <b>Projetos:</b><br>• Lifestyle Fit — site de academia<br>• Florescer — organizador de estudos<br>• Empréstimo Jardim Colorado — gestão para o SESI<br>• Virtuosa Laços — e-commerce de laços<br>• Crow Bird — jogo arcade<br>• Ateliê Lumiar — gestão com a assistente Luma<br>• Oficina de Costura — aplicação web<br><br>📬 <b>Contato:</b> WhatsApp (formulário aqui do site), LinkedIn (linkedin.com/in/raquelryfonseca) e GitHub (github.com/Rquelry).<br><br>Quer que eu detalhe algo? É só perguntar, por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela faz apps Android?" ou "como entro em contato?". 😊'
+                    answer: 'Oi, tudo bem? 🌸 Que bom falar com você! Eu sou a assistente da Raquelry Fonseca — pode me ver como sua guia por aqui. Deixa eu te contar um pouco sobre ela:<br><br>👩💻 <b>Quem é:</b> estudante de Engenharia de Software (4º período), apaixonada por tecnologia desde criança, com foco em desenvolvimento web, UI/UX e aplicativos.<br>🎯 <b>Objetivo:</b> criar sistemas gerenciais que ajudem empresas e comércios locais a crescer.<br>🛠️ <b>Tecnologias:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase e Ionic (apps para web e Android).<br>🎨 <b>Design:</b> UI/UX, com protótipos feitos no Figma.<br><br>📦 <b>Projetos:</b><br>• Lifestyle Fit — site de academia<br>• Florescer — organizador de estudos<br>• Empréstimo Jardim Colorado — gestão para o SESI<br>• Virtuosa Laços — e-commerce de laços<br>• Crow Bird — jogo arcade<br>• Ateliê Lumiar — gestão com a assistente Luma<br>• Oficina de Costura — aplicação web<br><br>📬 <b>Contato:</b> WhatsApp (formulário aqui do site), LinkedIn (linkedin.com/in/raquelryfonseca) e GitHub (github.com/Rquelry).<br><br>Quer que eu detalhe algo? É só perguntar, por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela faz apps Android?" ou "como entro em contato?". 😊'
                 },
                 {
                     keywords: ['quem e a raquelry', 'quem e ela', 'quem e', 'sobre a raquelry', 'sobre ela', 'perfil', 'se apresente', 'apresente', 'fale sobre ela'],
-                    answer: 'A Raquelry Silva (também assinada como Raquelry Fonseca) é estudante de Engenharia de Software, no 4º período. Apaixonada por tecnologia desde criança, ela foca em desenvolvimento web, UI/UX e aplicativos. O objetivo dela é criar sistemas gerenciais que ajudem empresas e comércios locais a crescer. 💖'
+                    answer: 'A Raquelry Fonseca é estudante de Engenharia de Software, no 4º período. Apaixonada por tecnologia desde criança, ela foca em desenvolvimento web, UI/UX e aplicativos. O objetivo dela é criar sistemas gerenciais que ajudem empresas e comércios locais a crescer. 💖'
                 },
                 {
                     keywords: ['curso', 'faculdade', 'estuda', 'formacao', 'graduacao', 'periodo', 'engenharia de software', 'estudando'],
@@ -300,11 +300,11 @@ document.addEventListener('DOMContentLoaded', function() {
             library: [
                 {
                     keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'how are you', 'how s it going', 'whats up', 'what s up'],
-                    answer: "Hi, how are you? 🌸 So nice to talk to you! I'm Raquelry Silva's assistant — think of me as your guide here. Let me tell you a bit about her:<br><br>👩💻 <b>Who she is:</b> a Software Engineering student (4th semester), passionate about technology since childhood, focused on web development, UI/UX and apps.<br>🎯 <b>Goal:</b> to build management systems that help companies and local businesses grow.<br>🛠️ <b>Technologies:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase and Ionic (web + Android apps).<br>🎨 <b>Design:</b> UI/UX, with prototypes made in Figma.<br><br>📦 <b>Projects:</b><br>• Lifestyle Fit — gym website<br>• Florescer — study organizer<br>• Empréstimo Jardim Colorado — management for SESI<br>• Virtuosa Laços — bow e-commerce<br>• Crow Bird — arcade game<br>• Ateliê Lumiar — management with the Luma assistant<br>• Oficina de Costura — web app<br><br>📬 <b>Contact:</b> WhatsApp (form on this site), LinkedIn (linkedin.com/in/raquelryfonseca) and GitHub (github.com/Rquelry).<br><br>Want more details? Just ask, for example: who is Raquelry?, what are her projects?, what technologies does she use?, does she build Android apps?, or how can I get in touch? 😊"
+                    answer: "Hi, how are you? 🌸 So nice to talk to you! I'm Raquelry Fonseca's assistant — think of me as your guide here. Let me tell you a bit about her:<br><br>👩💻 <b>Who she is:</b> a Software Engineering student (4th semester), passionate about technology since childhood, focused on web development, UI/UX and apps.<br>🎯 <b>Goal:</b> to build management systems that help companies and local businesses grow.<br>🛠️ <b>Technologies:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase and Ionic (web + Android apps).<br>🎨 <b>Design:</b> UI/UX, with prototypes made in Figma.<br><br>📦 <b>Projects:</b><br>• Lifestyle Fit — gym website<br>• Florescer — study organizer<br>• Empréstimo Jardim Colorado — management for SESI<br>• Virtuosa Laços — bow e-commerce<br>• Crow Bird — arcade game<br>• Ateliê Lumiar — management with the Luma assistant<br>• Oficina de Costura — web app<br><br>📬 <b>Contact:</b> WhatsApp (form on this site), LinkedIn (linkedin.com/in/raquelryfonseca) and GitHub (github.com/Rquelry).<br><br>Want more details? Just ask, for example: who is Raquelry?, what are her projects?, what technologies does she use?, does she build Android apps?, or how can I get in touch? 😊"
                 },
                 {
                     keywords: ['who is raquelry', 'who is she', 'about raquelry', 'about her', 'profile', 'introduce'],
-                    answer: "Raquelry Silva (also known as Raquelry Fonseca) is a Software Engineering student in her 4th semester. Passionate about technology since childhood, she focuses on web development, UI/UX and apps. Her goal is to build management systems that help companies and local businesses grow. 💖"
+                    answer: "Raquelry Fonseca is a Software Engineering student in her 4th semester. Passionate about technology since childhood, she focuses on web development, UI/UX and apps. Her goal is to build management systems that help companies and local businesses grow. 💖"
                 },
                 {
                     keywords: ['course', 'college', 'university', 'studies', 'degree', 'studying'],
