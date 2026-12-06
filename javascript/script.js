@@ -65,8 +65,8 @@ class CustomFooter extends HTMLElement {
                         <a href="https://github.com/Rquelry" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all hover:-translate-y-1" title="GitHub">
                             <i data-feather="github"></i>
                         </a>
-                        <a href="mailto:rquelrysoftware@gmail.com" class="bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all hover:-translate-y-1" title="Email">
-                            <i data-feather="mail"></i>
+                        <a href="https://wa.link/9xthv6" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all hover:-translate-y-1" title="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                         </a>
                     </div>
                 </div>
@@ -190,8 +190,8 @@ document.addEventListener('DOMContentLoaded', function() {
             ],
             library: [
                 {
-                    keywords: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'opa', 'e ai', 'tudo bem', 'hello', 'hey'],
-                    answer: 'Oi! 🌸 Sou a assistente da Raquelry. Pode perguntar à vontade — por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela faz apps Android?" ou "como entro em contato?".'
+                    keywords: ['oi', 'ola', 'oie', 'opa', 'e ai', 'eai', 'tudo bem', 'tudo bom', 'como vai', 'beleza', 'fala', 'falae', 'salve', 'bom dia', 'boa tarde', 'boa noite', 'hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
+                    answer: 'Oi, tudo bem? 🌸 Que bom falar com você! Eu sou a assistente da Raquelry Silva — pode me ver como sua guia por aqui. Deixa eu te contar um pouco sobre ela:<br><br>👩💻 <b>Quem é:</b> estudante de Engenharia de Software (4º período), apaixonada por tecnologia desde criança, com foco em desenvolvimento web, UI/UX e aplicativos.<br>🎯 <b>Objetivo:</b> criar sistemas gerenciais que ajudem empresas e comércios locais a crescer.<br>🛠️ <b>Tecnologias:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase e Ionic (apps para web e Android).<br>🎨 <b>Design:</b> UI/UX, com protótipos feitos no Figma.<br><br>📦 <b>Projetos:</b><br>• Lifestyle Fit — site de academia<br>• Florescer — organizador de estudos<br>• Empréstimo Jardim Colorado — gestão para o SESI<br>• Virtuosa Laços — e-commerce de laços<br>• Crow Bird — jogo arcade<br>• Ateliê Lumiar — gestão com a assistente Luma<br>• Oficina de Costura — aplicação web<br><br>📬 <b>Contato:</b> WhatsApp (formulário aqui do site), LinkedIn (linkedin.com/in/raquelryfonseca) e GitHub (github.com/Rquelry).<br><br>Quer que eu detalhe algo? É só perguntar, por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela faz apps Android?" ou "como entro em contato?". 😊'
                 },
                 {
                     keywords: ['quem e a raquelry', 'quem e ela', 'quem e', 'sobre a raquelry', 'sobre ela', 'perfil', 'se apresente', 'apresente', 'fale sobre ela'],
@@ -262,8 +262,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     answer: 'De nada! 🌸 Se precisar de mais alguma coisa sobre a Raquelry, é só perguntar.'
                 },
                 {
-                    keywords: ['contato', 'email', 'e mail', 'linkedin', 'github', 'whatsapp', 'falar com', 'telefone', 'curriculo'],
-                    answer: 'Você pode falar com a Raquelry por: email rquelrysoftware@gmail.com, LinkedIn (linkedin.com/in/raquelryfonseca), GitHub (github.com/Rquelry) ou pelo WhatsApp usando o formulário de contato do site. 💌'
+                    keywords: ['contato', 'email', 'e mail', 'linkedin', 'github', 'whatsapp', 'falar com', 'telefone', 'curriculo', 'zap'],
+                    answer: 'O contato da Raquelry é pelo WhatsApp — é só preencher o formulário de contato aqui do site. Você também pode encontrá-la no LinkedIn (linkedin.com/in/raquelryfonseca) e no GitHub (github.com/Rquelry). 💌'
                 },
                 {
                     keywords: ['objetivo', 'meta', 'futuro', 'carreira', 'sonho', 'planos', 'pretende'],
@@ -299,8 +299,8 @@ document.addEventListener('DOMContentLoaded', function() {
             ],
             library: [
                 {
-                    keywords: ['hi', 'hello', 'hey', 'good morning', 'good evening', 'how are you'],
-                    answer: "Hi! 🌸 I'm Raquelry's assistant. Ask me anything — for example: who is Raquelry?, what are her projects?, what technologies does she use?, does she build Android apps?, or how can I get in touch?"
+                    keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'how are you', 'how s it going', 'whats up', 'what s up'],
+                    answer: "Hi, how are you? 🌸 So nice to talk to you! I'm Raquelry Silva's assistant — think of me as your guide here. Let me tell you a bit about her:<br><br>👩💻 <b>Who she is:</b> a Software Engineering student (4th semester), passionate about technology since childhood, focused on web development, UI/UX and apps.<br>🎯 <b>Goal:</b> to build management systems that help companies and local businesses grow.<br>🛠️ <b>Technologies:</b> HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase and Ionic (web + Android apps).<br>🎨 <b>Design:</b> UI/UX, with prototypes made in Figma.<br><br>📦 <b>Projects:</b><br>• Lifestyle Fit — gym website<br>• Florescer — study organizer<br>• Empréstimo Jardim Colorado — management for SESI<br>• Virtuosa Laços — bow e-commerce<br>• Crow Bird — arcade game<br>• Ateliê Lumiar — management with the Luma assistant<br>• Oficina de Costura — web app<br><br>📬 <b>Contact:</b> WhatsApp (form on this site), LinkedIn (linkedin.com/in/raquelryfonseca) and GitHub (github.com/Rquelry).<br><br>Want more details? Just ask, for example: who is Raquelry?, what are her projects?, what technologies does she use?, does she build Android apps?, or how can I get in touch? 😊"
                 },
                 {
                     keywords: ['who is raquelry', 'who is she', 'about raquelry', 'about her', 'profile', 'introduce'],
@@ -372,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 },
                 {
                     keywords: ['contact', 'email', 'linkedin', 'github', 'whatsapp', 'reach', 'phone', 'resume'],
-                    answer: "You can reach Raquelry at: email rquelrysoftware@gmail.com, LinkedIn (linkedin.com/in/raquelryfonseca), GitHub (github.com/Rquelry) or via WhatsApp using the site's contact form. 💌"
+                    answer: "You can reach Raquelry via WhatsApp — just fill in the contact form right here on the site. You can also find her on LinkedIn (linkedin.com/in/raquelryfonseca) and GitHub (github.com/Rquelry). 💌"
                 },
                 {
                     keywords: ['goal', 'future', 'career', 'dream', 'plans'],
@@ -394,13 +394,15 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     };
 
-    // Normaliza o texto para comparar (minúsculo, sem acentos e sem pontuação)
+    // Normaliza o texto para comparar (minúsculo, sem acentos, sem pontuação
+    // e com letras repetidas reduzidas: "oiii" -> "oi", "tudoo" -> "tudo")
     function normalizeText(text) {
         return String(text)
             .toLowerCase()
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/(.)\1+/g, '$1')
             .replace(/\s+/g, ' ')
             .trim();
     }
