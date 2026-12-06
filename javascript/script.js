@@ -167,38 +167,274 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let currentLang = 'pt';
 
+    // =====================================================================
+    //  BIBLIOTECA DE CONHECIMENTO (a "base" que a assistente consulta)
+    //  Sem API e sem chaves: tudo roda no navegador. Cada item tem
+    //  palavras-chave e a resposta. Para cada pergunta, a assistente
+    //  procura na biblioteca a informação que mais combina e responde.
+    // =====================================================================
     const translations = {
         pt: {
             title: 'Assistente da Raquelry',
             status: 'Online agora',
-            welcome: 'Olá. Sou a assistente virtual da Raquelry. Como posso ajudar com suas dúvidas sobre o perfil dela?',
-            optionsLabel: 'Perguntas frequentes:',
+            welcome: 'Olá. Sou a assistente da Raquelry. Pode perguntar o que quiser sobre ela, os projetos, as tecnologias ou o contato dela. 🌸',
+            optionsLabel: 'Sugestões:',
             langBtn: 'EN',
-            responses: {
-                'Quem é a Raquelry?': 'Raquelry Silva é estudante de Engenharia de Software, atualmente no 4º período. Ela foca seus estudos em desenvolvimento web e UI/UX, buscando criar soluções funcionais e bem estruturadas.',
-                'Como acessar os sites?': 'Você pode visualizar os projetos clicando no ícone de link externo presente em cada card da seção de projetos. Cada link abrirá o site correspondente em uma nova aba.',
-                'Onde estão hospedados?': 'Os projetos desenvolvidos pela Raquelry estão hospedados na plataforma Vercel, o que garante estabilidade e boa performance de carregamento.',
-                'Quais tecnologias ela usa?': 'Ela utiliza principalmente HTML, CSS, JavaScript e React no desenvolvimento de suas interfaces, além de Tailwind CSS para a estilização.',
-                'Ela trabalha com Banco de Dados?': 'Sim. A Raquelry possui conhecimentos sólidos em SQL e JSON para a estruturação de dados, utilizando o Supabase para o gerenciamento de bancos de dados tanto em ambientes locais quanto online.',
-                'Ela desenvolve aplicativos móveis?': 'Sim, ela está estudando o desenvolvimento de aplicativos Android e utiliza o framework Ionic. O Ionic permite criar aplicativos móveis híbridos utilizando tecnologias web, como HTML, CSS e JavaScript, possibilitando que um único código funcione em diferentes plataformas.'
-            }
+            fallback: 'Hmm, não encontrei essa informação na minha base. 🌸 Mas eu sei bastante sobre: quem é a Raquelry, os projetos dela, tecnologias (incluindo Ionic/Android), onde os sites ficam hospedados, como ela cria os sites e como entrar em contato. Pode reformular a pergunta ou tocar numa das sugestões abaixo!',
+            quickOptions: [
+                'Quem é a Raquelry?',
+                'Quais são os projetos?',
+                'Quais tecnologias ela usa?',
+                'Ela faz apps Android?',
+                'Como entrar em contato?'
+            ],
+            library: [
+                {
+                    keywords: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'opa', 'e ai', 'tudo bem', 'hello', 'hey'],
+                    answer: 'Oi! 🌸 Sou a assistente da Raquelry. Pode perguntar à vontade — por exemplo: "quem é a Raquelry?", "quais são os projetos?", "quais tecnologias ela usa?", "ela faz apps Android?" ou "como entro em contato?".'
+                },
+                {
+                    keywords: ['quem e a raquelry', 'quem e ela', 'quem e', 'sobre a raquelry', 'sobre ela', 'perfil', 'se apresente', 'apresente', 'fale sobre ela'],
+                    answer: 'A Raquelry Silva (também assinada como Raquelry Fonseca) é estudante de Engenharia de Software, no 4º período. Apaixonada por tecnologia desde criança, ela foca em desenvolvimento web, UI/UX e aplicativos. O objetivo dela é criar sistemas gerenciais que ajudem empresas e comércios locais a crescer. 💖'
+                },
+                {
+                    keywords: ['curso', 'faculdade', 'estuda', 'formacao', 'graduacao', 'periodo', 'engenharia de software', 'estudando'],
+                    answer: 'Ela faz Engenharia de Software e está no 4º período (em andamento). 🎓'
+                },
+                {
+                    keywords: ['habilidades', 'skills', 'tecnologias', 'ferramentas', 'stack', 'linguagens', 'o que ela sabe', 'conhecimentos'],
+                    answer: 'A Raquelry trabalha com: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase (banco de dados), Ionic (apps mobile) e design/UI-UX. Ferramentas: VS Code, Figma, Git/GitHub e Vercel. 🛠️'
+                },
+                {
+                    keywords: ['ionic', 'android', 'aplicativo', 'aplicativos', 'app', 'apps', 'mobile', 'celular'],
+                    answer: 'Sim! A Raquelry aprendeu a usar o Ionic e cria aplicativos que se adaptam para web e para Android com um único código. Ou seja: ela desenvolve o app uma vez e ele roda tanto no navegador quanto no celular Android. 📱'
+                },
+                {
+                    keywords: ['projetos', 'portfolio', 'trabalhos', 'sites', 'o que ela criou', 'desenvolveu', 'quais sites'],
+                    answer: 'Ela tem vários projetos: Lifestyle Fit (site de academia), Florescer (organizador de estudos), Empréstimo Jardim Colorado (sistema de gestão para o SESI), Virtuosa Laços (e-commerce), Crow Bird (jogo), Ateliê Lumiar (gestão com a assistente Luma) e Oficina de Costura. Quer saber de algum específico? É só perguntar pelo nome. 🌸'
+                },
+                {
+                    keywords: ['lifestyle'],
+                    answer: 'Lifestyle Fit é um site demonstrativo de academia com tema escuro e verde neon: contadores animados, cards de treinos interativos, planos com toggle, FAQ e formulário de day pass. Feito com React, Tailwind e Vercel. Link: https://lifestyle-life.vercel.app/'
+                },
+                {
+                    keywords: ['florescer', 'organizador de estudos', 'pomodoro'],
+                    answer: 'Florescer 🌸 é um organizador de estudos fofo e floral para concursos e faculdade. Tem Painel, Calendário, Cronograma, Matérias, Pomodoro (que registra as horas sozinho), Relatórios mensais e Recompensas com pétalas. Tudo salvo no navegador, sem login. Link: https://organiza-o-estudo.vercel.app/'
+                },
+                {
+                    keywords: ['jardim colorado', 'colorado', 'emprestimo', 'sesi', 'estoque'],
+                    answer: 'Empréstimo Jardim Colorado é um sistema de gestão para a rede SESI, voltado às equipes de TI das escolas: controle de empréstimo de equipamentos e periféricos, gestão de estoque, chamados técnicos, organização de tarefas e armazenamento seguro de credenciais. Feito com React, Next.js e Vercel. Link: https://jardim-colorado.vercel.app/'
+                },
+                {
+                    keywords: ['virtuosa', 'laços', 'presilha', 'loja', 'ecommerce'],
+                    answer: 'Virtuosa Laços 🎀 é um e-commerce de laços e presilhas infantis artesanais: o cliente navega pela coleção, adiciona ao carrinho e finaliza o pedido pelo WhatsApp ou Instagram. Link: https://virtuosalacos.vercel.app/'
+                },
+                {
+                    keywords: ['crow', 'corvo', 'jogo', 'flappy', 'game'],
+                    answer: 'Crow Bird 🐦‍⬛ é um jogo arcade inspirado no Flappy Bird com tema de Halloween: você comanda um corvo mágico de chapéu de bruxa e desvia dos pilares de mármore para bater recorde. Feito em JavaScript. Link: https://crow-bird-rquelry.vercel.app/'
+                },
+                {
+                    keywords: ['lumiar', 'atelie', 'luma'],
+                    answer: 'Ateliê Lumiar 🧵 organiza a criação de peças e as entregas: cadastro de clientes, acompanhamento de cada pedido até o prazo e visualização do lucro. Tem a assistente Luma, que responde em poucas frases o que está atrasado ou pendente. (Acesso de teste: TESTE22@)'
+                },
+                {
+                    keywords: ['oficina', 'oficina de costura', 'costura'],
+                    answer: 'Oficina de Costura é uma aplicação web com tela de login, feita com React e publicada na Vercel. Link: https://oficina-de-costura-phi.vercel.app/login'
+                },
+                {
+                    keywords: ['hospedado', 'hospedados', 'hospedagem', 'vercel', 'onde ficam', 'onde estao', 'publicado', 'publicados'],
+                    answer: 'Os projetos dela estão hospedados na Vercel, o que garante estabilidade e bom carregamento. O código fica no GitHub. Para ver cada projeto, clique no ícone de link em cada card na seção "Meus Projetos". 🚀'
+                },
+                {
+                    keywords: ['como ela cria', 'como ela faz', 'como desenvolve', 'processo', 'como ela constroi', 'como cria os sites', 'como faz os sites'],
+                    answer: 'O processo dela: primeiro o design no Figma (UI/UX), depois o desenvolvimento com HTML, CSS e JavaScript, usando React e Tailwind CSS na interface. Ela versiona tudo com Git/GitHub e publica na Vercel. Para apps, usa Ionic (web + Android) e Supabase/SQL para o banco de dados. 💻'
+                },
+                {
+                    keywords: ['como acessar', 'como ver', 'acessar os sites', 'abrir os sites', 'link', 'links', 'ver os projetos'],
+                    answer: 'É fácil: role até a seção "Meus Projetos" e clique no ícone de link externo em cada card. Cada link abre o site correspondente em uma nova aba. 🔗'
+                },
+                {
+                    keywords: ['banco de dados', 'database', 'sql', 'supabase', 'json', 'dados'],
+                    answer: 'Sim, ela trabalha com banco de dados! Tem conhecimentos em SQL e JSON e usa o Supabase para gerenciar bancos de dados, tanto em ambiente local quanto online. 🗄️'
+                },
+                {
+                    keywords: ['obrigado', 'obrigada', 'valeu', 'vlw', 'brigado', 'thanks'],
+                    answer: 'De nada! 🌸 Se precisar de mais alguma coisa sobre a Raquelry, é só perguntar.'
+                },
+                {
+                    keywords: ['contato', 'email', 'e mail', 'linkedin', 'github', 'whatsapp', 'falar com', 'telefone', 'curriculo'],
+                    answer: 'Você pode falar com a Raquelry por: email rquelrysoftware@gmail.com, LinkedIn (linkedin.com/in/raquelryfonseca), GitHub (github.com/Rquelry) ou pelo WhatsApp usando o formulário de contato do site. 💌'
+                },
+                {
+                    keywords: ['objetivo', 'meta', 'futuro', 'carreira', 'sonho', 'planos', 'pretende'],
+                    answer: 'O objetivo da Raquelry é se especializar em aplicativos gerenciais para empresas e comércios locais, criando ferramentas que facilitem a gestão e o crescimento desses negócios. 🎯'
+                },
+                {
+                    keywords: ['figma', 'vs code', 'vscode', 'ferramentas', 'git'],
+                    answer: 'As ferramentas que ela usa no dia a dia: VS Code (código), Figma (design), GitHub/Git (versionamento) e Vercel (publicação). 🧰'
+                },
+                {
+                    keywords: ['ui', 'ux', 'design', 'interface'],
+                    answer: 'Ela se interessa bastante por UI/UX Design: pensa na experiência e na aparência das interfaces, prototipando no Figma antes de programar. 🎨'
+                },
+                {
+                    keywords: ['ia', 'ai', 'inteligencia artificial', 'api', 'chatbot', 'como voce funciona', 'voce e uma ia', 'assistente'],
+                    answer: 'Boa pergunta! Hoje eu funciono como uma assistente com a base de conhecimento do portfólio, rodando 100% no navegador (nada é enviado para fora). Dá para evoluir para uma IA generativa de verdade (tipo GPT ou Gemini), porém, como o site está hospedado no GitHub Pages — que é estático —, por segurança a chave da API da IA não é integrada aqui no site, evitando que ela fique exposta. 😉'
+                }
+            ]
         },
         en: {
             title: "Raquelry's Assistant",
             status: 'Online now',
-            welcome: "Hello. I'm Raquelry's virtual assistant. How can I help with your questions about her profile?",
-            optionsLabel: 'Frequently Asked Questions:',
+            welcome: "Hi! I'm Raquelry's assistant. Ask me anything about her, her projects, technologies or how to get in touch. 🌸",
+            optionsLabel: 'Suggestions:',
             langBtn: 'PT',
-            responses: {
-                'Who is Raquelry?': "Raquelry Silva is a Software Engineering student, currently in her 4th semester. She focuses her studies on web development and UI/UX, aiming to create functional and well-structured solutions.",
-                'How to access the sites?': 'You can view the projects by clicking the external link icon on each project card. Each link will open the corresponding site in a new tab.',
-                'Where are they hosted?': "Raquelry's projects are hosted on the Vercel platform, which ensures stability and good loading performance.",
-                'What tech does she use?': 'She primarily uses HTML, CSS, JavaScript, and React for interface development, along with Tailwind CSS for styling.',
-                'Does she work with Databases?': 'Yes. Raquelry has solid knowledge in SQL and JSON for data structuring, using Supabase for managing databases in both local and online environments.',
-                'Does she develop mobile apps?': 'Yes, she is studying Android app development and currently uses the Ionic framework. Ionic is used to build hybrid mobile applications using web technologies like HTML, CSS, and JavaScript, allowing a single codebase to run on multiple platforms.'
-            }
+            fallback: "Hmm, I couldn't find that in my knowledge base. 🌸 But I know a lot about: who Raquelry is, her projects, technologies (including Ionic/Android), where the sites are hosted, how she builds them, and how to get in touch. Try rephrasing or tap one of the options below!",
+            quickOptions: [
+                'Who is Raquelry?',
+                'What are the projects?',
+                'What technologies does she use?',
+                'Does she build Android apps?',
+                'How can I get in touch?'
+            ],
+            library: [
+                {
+                    keywords: ['hi', 'hello', 'hey', 'good morning', 'good evening', 'how are you'],
+                    answer: "Hi! 🌸 I'm Raquelry's assistant. Ask me anything — for example: who is Raquelry?, what are her projects?, what technologies does she use?, does she build Android apps?, or how can I get in touch?"
+                },
+                {
+                    keywords: ['who is raquelry', 'who is she', 'about raquelry', 'about her', 'profile', 'introduce'],
+                    answer: "Raquelry Silva (also known as Raquelry Fonseca) is a Software Engineering student in her 4th semester. Passionate about technology since childhood, she focuses on web development, UI/UX and apps. Her goal is to build management systems that help companies and local businesses grow. 💖"
+                },
+                {
+                    keywords: ['course', 'college', 'university', 'studies', 'degree', 'studying'],
+                    answer: "She studies Software Engineering and is in her 4th semester (in progress). 🎓"
+                },
+                {
+                    keywords: ['skills', 'technologies', 'tools', 'stack', 'languages'],
+                    answer: "Raquelry works with: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS, SQL, JSON, Supabase (database), Ionic (mobile apps) and UI/UX design. Tools: VS Code, Figma, Git/GitHub and Vercel. 🛠️"
+                },
+                {
+                    keywords: ['ionic', 'android', 'app', 'apps', 'mobile', 'phone'],
+                    answer: "Yes! Raquelry learned to use Ionic and builds apps that adapt to both web and Android from a single codebase. She develops the app once and it runs in the browser and on Android phones. 📱"
+                },
+                {
+                    keywords: ['projects', 'portfolio', 'work', 'sites', 'what did she build'],
+                    answer: "She has several projects: Lifestyle Fit (gym site), Florescer (study organizer), Empréstimo Jardim Colorado (management system for SESI), Virtuosa Laços (e-commerce), Crow Bird (a game), Ateliê Lumiar (management with the Luma assistant) and Oficina de Costura. Ask me about any of them by name! 🌸"
+                },
+                {
+                    keywords: ['lifestyle'],
+                    answer: "Lifestyle Fit is a demo gym website with a dark and neon-green theme: animated counters, interactive workout cards, plan toggle, FAQ and a day-pass form. Built with React, Tailwind and Vercel. Link: https://lifestyle-life.vercel.app/"
+                },
+                {
+                    keywords: ['florescer', 'study organizer', 'pomodoro'],
+                    answer: "Florescer 🌸 is a cute floral study organizer for exams and college. It has a Dashboard, Calendar, Schedule, Subjects, Pomodoro (auto-tracks hours), monthly Reports and petal Rewards. Everything is saved in the browser, no login. Link: https://organiza-o-estudo.vercel.app/"
+                },
+                {
+                    keywords: ['jardim colorado', 'colorado', 'loan', 'sesi', 'inventory'],
+                    answer: "Empréstimo Jardim Colorado is a management system for the SESI network, for school IT teams: equipment and peripherals loan control, inventory management, technical tickets, task organization and secure credential storage. Built with React, Next.js and Vercel. Link: https://jardim-colorado.vercel.app/"
+                },
+                {
+                    keywords: ['virtuosa', 'bows', 'shop', 'ecommerce', 'store'],
+                    answer: "Virtuosa Laços 🎀 is an e-commerce of handmade kids' bows and hair clips: customers browse the collection, add to cart and check out via WhatsApp or Instagram. Link: https://virtuosalacos.vercel.app/"
+                },
+                {
+                    keywords: ['crow', 'game', 'flappy'],
+                    answer: "Crow Bird 🐦‍⬛ is an arcade game inspired by Flappy Bird with a Halloween theme: you control a magical crow with a witch hat and dodge marble pillars to beat your record. Built in JavaScript. Link: https://crow-bird-rquelry.vercel.app/"
+                },
+                {
+                    keywords: ['lumiar', 'atelier', 'luma'],
+                    answer: "Ateliê Lumiar 🧵 organizes the creation of pieces and deliveries: client registration, tracking each order until the deadline and viewing profit. It has the Luma assistant, which answers in a few sentences what is late or pending. (Test access: TESTE22@)"
+                },
+                {
+                    keywords: ['oficina', 'sewing', 'tailor'],
+                    answer: "Oficina de Costura is a web app with a login screen, built with React and deployed on Vercel. Link: https://oficina-de-costura-phi.vercel.app/login"
+                },
+                {
+                    keywords: ['hosted', 'hosting', 'vercel', 'where are', 'published'],
+                    answer: "Her projects are hosted on Vercel, which ensures stability and fast loading. The code lives on GitHub. To view each project, click the link icon on each card in the 'Meus Projetos' section. 🚀"
+                },
+                {
+                    keywords: ['how does she build', 'how does she make', 'process', 'how does she create'],
+                    answer: "Her process: design first in Figma (UI/UX), then development with HTML, CSS and JavaScript, using React and Tailwind CSS for the interface. She versions everything with Git/GitHub and deploys on Vercel. For apps, she uses Ionic (web + Android) and Supabase/SQL for the database. 💻"
+                },
+                {
+                    keywords: ['how to access', 'how to see', 'view the projects', 'link', 'links'],
+                    answer: "Easy: scroll to the 'Meus Projetos' section and click the external-link icon on each card. Each link opens the corresponding site in a new tab. 🔗"
+                },
+                {
+                    keywords: ['database', 'sql', 'supabase', 'json', 'data'],
+                    answer: "Yes, she works with databases! She knows SQL and JSON and uses Supabase to manage databases, both locally and online. 🗄️"
+                },
+                {
+                    keywords: ['thanks', 'thank you'],
+                    answer: "You're welcome! 🌸 If you need anything else about Raquelry, just ask."
+                },
+                {
+                    keywords: ['contact', 'email', 'linkedin', 'github', 'whatsapp', 'reach', 'phone', 'resume'],
+                    answer: "You can reach Raquelry at: email rquelrysoftware@gmail.com, LinkedIn (linkedin.com/in/raquelryfonseca), GitHub (github.com/Rquelry) or via WhatsApp using the site's contact form. 💌"
+                },
+                {
+                    keywords: ['goal', 'future', 'career', 'dream', 'plans'],
+                    answer: "Raquelry's goal is to specialize in management apps for companies and local businesses, creating tools that make managing and growing those businesses easier. 🎯"
+                },
+                {
+                    keywords: ['figma', 'vs code', 'vscode', 'tools', 'git'],
+                    answer: "Her everyday tools: VS Code (code), Figma (design), GitHub/Git (versioning) and Vercel (deployment). 🧰"
+                },
+                {
+                    keywords: ['ui', 'ux', 'design', 'interface'],
+                    answer: "She's really into UI/UX Design: she thinks about the experience and look of interfaces, prototyping in Figma before coding. 🎨"
+                },
+                {
+                    keywords: ['ai', 'artificial intelligence', 'api', 'chatbot', 'how do you work', 'are you an ai', 'assistant'],
+                    answer: "Great question! Today I work as an assistant with the portfolio's knowledge base, running 100% in the browser (nothing is sent out). It can be upgraded to a real generative AI (like GPT or Gemini), but since the site is hosted on GitHub Pages — which is static — for security the AI API key is not integrated here, so it never gets exposed. 😉"
+                }
+            ]
         }
     };
+
+    // Normaliza o texto para comparar (minúsculo, sem acentos e sem pontuação)
+    function normalizeText(text) {
+        return String(text)
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    // Procura na biblioteca a informação que melhor combina com a pergunta
+    function findBestEntry(question, library) {
+        const q = ' ' + normalizeText(question) + ' ';
+        let best = null;
+        let bestScore = 0;
+
+        library.forEach((entry) => {
+            let score = 0;
+            entry.keywords.forEach((keyword) => {
+                const k = normalizeText(keyword);
+                // casa a palavra/frase inteira (evita falsos positivos como "oi" em "foi")
+                if (k && q.includes(' ' + k + ' ')) {
+                    score += k.length; // palavras mais específicas pesam mais
+                }
+            });
+            if (score > bestScore) {
+                bestScore = score;
+                best = entry;
+            }
+        });
+
+        return bestScore > 0 ? best : null;
+    }
+
+    // Responde a pergunta buscando na biblioteca do idioma atual
+    function answerFromLibrary(question) {
+        const t = translations[currentLang];
+        const entry = findBestEntry(question, t.library);
+        return entry ? entry.answer : t.fallback;
+    }
 
     function updateChatLanguage() {
         const t = translations[currentLang];
@@ -207,9 +443,9 @@ document.addEventListener('DOMContentLoaded', function() {
         welcomeMsg.textContent = t.welcome;
         optionsLabel.textContent = t.optionsLabel;
         langToggle.textContent = t.langBtn;
-        
+
         chatOptionsContainer.innerHTML = '';
-        Object.keys(t.responses).forEach(question => {
+        t.quickOptions.forEach((question) => {
             const btn = document.createElement('button');
             btn.className = 'chat-option-btn text-xs bg-primary-50 text-primary-700 px-3 py-2 rounded-full border border-primary-100 hover:bg-primary-600 hover:text-white transition-all';
             btn.textContent = question;
@@ -220,51 +456,29 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function handleOptionClick(question) {
         addMessage(question, true);
-        askAI(question);
+        respondTo(question);
     }
 
-    async function askAI(userQuestion) {
-        const loadingId = "loading_" + Date.now();
-        const loadingDiv = document.createElement('div');
-        loadingDiv.id = loadingId;
-        loadingDiv.className = 'flex gap-2 chat-message-appear';
-        loadingDiv.innerHTML = `
+    // Mostra um "digitando..." e depois a resposta da biblioteca
+    function respondTo(userQuestion) {
+        const thinkingDiv = document.createElement('div');
+        thinkingDiv.className = 'flex gap-2 chat-message-appear';
+        thinkingDiv.innerHTML = `
             <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center text-sm shrink-0">🌸</div>
             <div class="bg-white text-gray-700 border border-gray-100 p-3 rounded-2xl rounded-tl-none shadow-sm text-sm">
                 <span class="inline-block animate-pulse">...</span>
             </div>
         `;
-        chatMessages.appendChild(loadingDiv);
+        chatMessages.appendChild(thinkingDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        try {
-            // A chave da IA fica apenas no servidor (/api/chat). O navegador nunca a vê.
-            const response = await fetch('/api/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ message: userQuestion, lang: currentLang })
-            });
+        const answer = answerFromLibrary(userQuestion);
+        const delay = Math.min(900, 300 + answer.length * 5);
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Erro na API');
-            }
-
-            const aiReply = data.reply;
-
-            loadingDiv.remove();
-            addMessage(aiReply, false);
-
-        } catch (error) {
-            console.error('Erro na chamada da API:', error);
-            loadingDiv.remove();
-            const fallbackResponse = translations[currentLang].responses[userQuestion] || 
-                (currentLang === 'pt' ? "Estou com dificuldade de conexão agora, mas pode tentar as perguntas abaixo!" : "I'm having connection issues, but try the FAQs below!");
-            addMessage(fallbackResponse, false);
-        }
+        setTimeout(() => {
+            thinkingDiv.remove();
+            addMessage(answer, false);
+        }, delay);
     }
 
     function addMessage(text, isUser = false) {
@@ -316,7 +530,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const question = chatInput.value.trim();
                 if (question) {
                     addMessage(question, true);
-                    askAI(question);
+                    respondTo(question);
                     chatInput.value = '';
                 }
             });
