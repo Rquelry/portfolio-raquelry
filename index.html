@@ -6,7 +6,7 @@
     <title>Raquelry Fonseca | Engenheira de Software</title>
     
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css?v=local-music-player-v3">
+    <link rel="stylesheet" href="css/style.css?v=local-music-player-v8">
     
     <!-- Scripts Externos -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,11 +68,15 @@
             <h2 class="text-3xl font-bold text-primary-700 mb-8 text-center">Sobre Mim</h2>
             <div class="about-with-music">
                 <aside class="music-card" aria-label="Player musical">
-                    <h3 class="music-card-heading"><span aria-hidden="true">♫</span> Meu cantinho musical ♡</h3>
+                    <span class="music-card-sticker music-sticker-bow" aria-hidden="true">🎀</span>
+                    <span class="music-card-sticker music-flower-mark music-sticker-flower-top" aria-hidden="true"></span>
+                    <span class="music-card-sticker music-flower-mark music-sticker-flower-left" aria-hidden="true"></span>
+                    <span class="music-card-sticker music-flower-mark music-sticker-flower-bottom" aria-hidden="true"></span>
+                    <h3 class="music-card-heading"><span class="music-title-note" aria-hidden="true">♫</span> Meu cantinho musical ♡ <span class="music-heading-flower music-flower-mark" aria-hidden="true"></span></h3>
                     <div class="music-cover" id="music-cover" data-track-index="0" role="img" aria-label="Capa de A Town With An Ocean View">
                         <span class="music-cover-artist" id="music-cover-artist">Kiki's Delivery Service OST</span>
                         <strong class="music-cover-title" id="music-cover-title">A Town With An Ocean View</strong>
-                        <span class="music-cover-note" aria-hidden="true">♫</span>
+                        <span class="music-cover-heart" aria-hidden="true">♡</span>
                     </div>
                     <div class="music-track-meta">
                         <p class="music-track-title" id="music-current-title">A Town With An Ocean View</p>
@@ -92,7 +96,8 @@
                         <input id="music-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progresso da música">
                         <time id="music-duration">0:00</time>
                     </div>
-                    <p class="music-status" id="music-status" role="status" aria-live="polite">As músicas serão adicionadas em breve.</p>
+                    <div class="music-bow-divider" aria-hidden="true"><span></span><b>🎀</b><span></span></div>
+                    <p class="music-status" id="music-status" role="status" aria-live="polite"></p>
                     <h4 class="music-choose-heading">♫ Escolha sua música ♡</h4>
                     <div class="music-track-list" id="music-track-list">
                         <button class="music-playlist-item is-active" type="button" data-music-track="0" aria-current="true">
@@ -111,7 +116,7 @@
                             <span class="music-list-heart" aria-hidden="true">♡</span>
                         </button>
                     </div>
-                    <p class="music-card-footer">Uma trilha sonora para sua visita ♡</p>
+                    <p class="music-card-footer"><span class="music-flower-mark" aria-hidden="true"></span> Uma trilha sonora para sua visita <span class="music-flower-mark" aria-hidden="true"></span></p>
                     <audio id="music-audio" preload="none"></audio>
                 </aside>
                 <div class="bg-white rounded-2xl p-8 shadow-lg">
@@ -463,6 +468,6 @@
     </div>
 
     <!-- Script Principal -->
-    <script src="javascript/script.js?v=local-music-player-v3"></script>
+    <script src="javascript/script.js?v=local-music-player-v4"></script>
 </body>
 </html>

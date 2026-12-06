@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const track = musicTracks[selectedTrackIndex];
             musicCover.dataset.trackIndex = String(selectedTrackIndex);
             musicCover.style.backgroundImage =
-                `linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(131, 24, 67, 0.4)), url("${track.cover}")`;
+                `linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(131, 24, 67, 0.16)), url("${track.cover}")`;
             musicCover.setAttribute('aria-label', `Capa de ${track.title}`);
             coverTitle.textContent = track.title.replace(' [letra]', '');
             coverArtist.textContent = track.artist;
