@@ -234,10 +234,12 @@
 }
 
 .music-cover[data-track-index="1"] {
+    aspect-ratio: 1;
     background-color: #a21caf;
 }
 
 .music-cover[data-track-index="2"] {
+    aspect-ratio: 1;
     background-color: #db2777;
 }
 

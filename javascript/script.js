@@ -171,10 +171,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 cover: 'assets/garota ipanema.jpeg'
             },
             {
-                title: 'Sua terceira música',
-                artist: 'Adicione depois',
-                src: 'assets/music/musica-3.mp3',
-                cover: 'assets/music/covers/musica-3.jpg'
+                title: 'Carolina Carol Bela',
+                artist: 'Toquinho',
+                src: 'assets/musica 3.mp3',
+                cover: 'assets/musica 3.avif'
             }
         ];
         const trackButtons = Array.from(document.querySelectorAll('[data-music-track]'));
