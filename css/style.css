@@ -95,3 +95,128 @@
     transform: scale(1.05);
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
+
+.about-with-music {
+    display: grid;
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin-inline: auto;
+}
+
+.music-card {
+    padding: 1.25rem;
+    border: 1px solid #fbcfe8;
+    border-radius: 1.5rem;
+    background: linear-gradient(155deg, #fff 0%, #fff0f7 100%);
+    box-shadow: 0 12px 28px rgba(190, 24, 93, 0.12);
+}
+
+.music-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+    color: #be185d;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.music-card-heading span {
+    color: #ec4899;
+    font-size: 1.4rem;
+}
+
+.music-video {
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fce7f3;
+    box-shadow: 0 5px 14px rgba(190, 24, 93, 0.14);
+}
+
+.music-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.music-track-meta {
+    margin: 1rem 0;
+}
+
+.music-track-title {
+    color: #831843;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.music-track-artist {
+    margin-top: 0.2rem;
+    color: #9d174d;
+    font-size: 0.8rem;
+}
+
+.music-playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem;
+    border-radius: 0.9rem;
+    background: rgba(244, 114, 182, 0.15);
+    color: #831843;
+    font-size: 0.78rem;
+}
+
+.music-track-index {
+    display: grid;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 999px;
+    background: #ec4899;
+    color: #fff;
+    font-weight: 700;
+}
+
+.music-track-name {
+    min-width: 0;
+    flex: 1;
+}
+
+.music-track-note {
+    color: #db2777;
+    font-size: 1.1rem;
+}
+
+.music-youtube-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+    color: #be185d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.music-youtube-link:hover,
+.music-youtube-link:focus-visible {
+    color: #9d174d;
+    text-decoration: underline;
+}
+
+@media (max-width: 1023px) {
+    .about-with-music {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 56rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .music-card {
+        padding: 1rem;
+    }
+}
