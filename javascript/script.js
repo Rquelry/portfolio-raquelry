@@ -154,6 +154,40 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Jogo embutido: expandir e tela cheia
+    const aboutWrap = document.querySelector('.about-with-music');
+    const gameExpandBtn = document.getElementById('game-expand-btn');
+    const gameFullscreenBtn = document.getElementById('game-fullscreen-btn');
+    const gameFrameWrap = document.getElementById('game-frame-wrap');
+
+    function setExpandIcon(expanded) {
+        if (!gameExpandBtn) return;
+        const icon = expanded ? 'minimize-2' : 'maximize-2';
+        gameExpandBtn.innerHTML = `<i data-feather="${icon}" aria-hidden="true"></i>`;
+        gameExpandBtn.setAttribute('aria-label', expanded ? 'Recolher jogo' : 'Expandir jogo');
+        gameExpandBtn.title = expanded ? 'Recolher' : 'Expandir';
+        if (window.feather) window.feather.replace();
+    }
+
+    if (gameExpandBtn && aboutWrap) {
+        gameExpandBtn.addEventListener('click', function() {
+            const expanded = aboutWrap.classList.toggle('is-game-expanded');
+            setExpandIcon(expanded);
+        });
+    }
+
+    if (gameFullscreenBtn && gameFrameWrap) {
+        gameFullscreenBtn.addEventListener('click', function() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                const req = gameFrameWrap.requestFullscreen || gameFrameWrap.webkitRequestFullscreen;
+                if (req) req.call(gameFrameWrap);
+            } else {
+                const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                if (exit) exit.call(document);
+            }
+        });
+    }
+
     const musicAudio = document.getElementById('music-audio');
     const musicCover = document.getElementById('music-cover');
     if (musicAudio && musicCover) {

@@ -6,7 +6,7 @@
     <title>Raquelry Fonseca | Engenheira de Software</title>
     
     <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css?v=local-music-player-v10">
+    <link rel="stylesheet" href="css/style.css?v=game-embed-v11">
     
     <!-- Scripts Externos -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -119,69 +119,25 @@
                     <p class="music-card-footer"><span class="music-flower-mark" aria-hidden="true"></span> Uma trilha sonora para sua visita <span class="music-flower-mark" aria-hidden="true"></span></p>
                     <audio id="music-audio" preload="none"></audio>
                 </aside>
-                <div class="bg-white rounded-2xl p-8 shadow-lg">
-                <div class="flex flex-col md:flex-row gap-8">
-                    <div class="md:w-1/3">
-                        <div class="bg-primary-100 p-6 rounded-xl mb-6">
-                            <h3 class="text-xl font-semibold text-primary-700 mb-3">Educação</h3>
-                            <p class="text-primary-600 font-medium">Engenharia de Software</p>
-                            <p class="text-sm text-gray-600">4º Período - Em andamento</p>
+                <div class="bg-white rounded-2xl p-6 shadow-lg game-card" id="game-card">
+                    <div class="game-header">
+                        <div>
+                            <h3 class="text-xl font-semibold text-primary-700">🎮 Joguinho da Raquelry</h3>
+                            <p class="text-sm text-gray-500 mt-1">Use as setas ← → e a barra de espaço (ou toque nos botões) para jogar.</p>
                         </div>
-                        <div class="bg-primary-100 p-6 rounded-xl">
-                            <h3 class="text-xl font-semibold text-primary-700 mb-3">Habilidades</h3>
-                            <ul class="space-y-2">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>HTML/CSS</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>JavaScript</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>UI/UX Design</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>SQL & JSON</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>Supabase (DB)</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>Ionic (aperfeiçoando)</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
-                                    <span>Git</span>
-                                </li>
-                            </ul>
+                        <div class="game-actions">
+                            <button type="button" id="game-expand-btn" class="game-action-btn" aria-label="Expandir jogo" title="Expandir">
+                                <i data-feather="maximize-2" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" id="game-fullscreen-btn" class="game-action-btn" aria-label="Tela cheia" title="Tela cheia">
+                                <i data-feather="maximize" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
-                    <div class="md:w-2/3">
-                        <h3 class="text-xl font-semibold text-primary-700 mb-4">Minha Jornada</h3>
-                        <p class="mb-4 text-gray-700">Desde criança sempre fui fascinada por tecnologia e como as coisas funcionam por trás das telas. Essa curiosidade me levou a escolher Engenharia de Software como minha carreira.</p>
-                        <p class="mb-4 text-gray-700">Atualmente no quarto período, meu foco é desenvolvimento web e estou aperfeiçoando meus conhecimentos em aplicativos mobile e Android, especialmente com Ionic. Ainda estou aprendendo essa área e quero me desenvolver nela futuramente. Meu objetivo é criar aplicativos gerenciais para empresas e comércios locais, com ferramentas que facilitem a gestão e o crescimento desses negócios.</p>
-                        
-                        <div class="mt-8">
-                            <h4 class="font-semibold text-primary-600 mb-3">Ferramentas que uso:</h4>
-                            <div class="flex flex-wrap gap-3">
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">VS Code</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Figma</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">GitHub</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">React</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">SQL</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Supabase</span>
-                                <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Ionic (aperfeiçoando)</span>
-                            </div>
-                        </div>
+                    <div class="game-frame-wrap" id="game-frame-wrap">
+                        <iframe class="game-frame" id="game-frame" src="RAQUELRY.html" title="Jogo da Raquelry" allow="fullscreen; autoplay" loading="lazy"></iframe>
                     </div>
                 </div>
-            </div>
             </div>
         </section>
 
@@ -468,6 +424,6 @@
     </div>
 
     <!-- Script Principal -->
-    <script src="javascript/script.js?v=local-music-player-v6"></script>
+    <script src="javascript/script.js?v=game-embed-v7"></script>
 </body>
 </html>

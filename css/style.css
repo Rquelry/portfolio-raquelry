@@ -501,3 +501,115 @@
         padding: 1rem;
     }
 }
+
+/* ===== Jogo embutido no Sobre Mim ===== */
+.game-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.game-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.game-header h3 {
+    margin: 0;
+}
+
+.game-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.game-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid #fbcfe8;
+    background: #fdf2f8;
+    color: #be185d;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.game-action-btn:hover {
+    background: #fce7f3;
+    transform: translateY(-1px);
+}
+
+.game-action-btn:active {
+    transform: translateY(0);
+}
+
+.game-action-btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.game-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #14061f;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    transition: max-height 0.3s ease;
+}
+
+.game-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Estado expandido: o card do jogo ocupa a largura toda */
+.about-with-music.is-game-expanded {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 80rem;
+}
+
+.about-with-music.is-game-expanded .music-card {
+    display: none;
+}
+
+.about-with-music.is-game-expanded .game-frame-wrap {
+    aspect-ratio: 16 / 9;
+    max-height: 70vh;
+}
+
+/* Tela cheia */
+.game-frame-wrap:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    max-height: none;
+}
+
+.game-frame-wrap:fullscreen .game-frame {
+    width: 100%;
+    height: 100%;
+}
+
+.game-frame-wrap:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
+
+.game-frame-wrap:-webkit-full-screen .game-frame {
+    width: 100%;
+    height: 100%;
+}
